@@ -109,9 +109,6 @@ input {
 
 .contents {
   margin-top: 40px;
-  @include mq-sp {
-    padding: 0 16px;
-  }
 }
 
 .textCenter {

@@ -42,14 +42,6 @@ const pageTitle = "About me";
             <Image src={img03} alt="" class="cover" />
           </div>
         </div>
-        <a
-          href="https://www.instagram.com/miku_starrysky/"
-          target="_blank"
-          class="link"
-        >
-          If you want to know more about me, please check my Instagram!
-          <FontAwesomeIcon icon={faInstagram} className="icon" />
-        </a>
       </div>
     </ContentLayout>
   </Section>
@@ -100,7 +92,8 @@ const pageTitle = "About me";
 
       > div {
         background: #000;
-        height: 200px;
+        height: auto;
+        aspect-ratio: 1 / 1;
         border-radius: 20px;
         overflow: hidden;
       }
