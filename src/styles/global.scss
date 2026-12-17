@@ -7,17 +7,23 @@
 
   --color-text: #333;
   --color-gray: #888;
+  /* muted text with WCAG AA contrast on white (5.7:1) */
+  --color-text-muted: #666;
   --color-gray-light: #eaeaea;
   --color-white: #fff;
 
   --color-hover: #1a4472;
+  /* focus ring: warm amber that complements the navy, 3.2:1 on white, 4.5:1 on navy */
+  --color-focus: #d17a00;
 
   /* contentWidth */
   --content-width-small: 800px;
   --content-width-medium: 1200px;
+  --content-width-reading: 680px;
+  --content-width-large: 1080px;
 
   /* headerHeight */
-  --headerHeight: 100px;
+  --headerHeight: 80px;
   --headerHeight-sp: 80px;
 
   --space-8: 8px;
@@ -28,15 +34,25 @@
   --space-64: 64px;
 }
 
+/* Keep anchor targets (e.g. /#writing) clear of the fixed header */
+:target,
+[id] {
+  @include mq {
+    scroll-margin-top: calc(var(--headerHeight) + 16px);
+  }
+}
+
 html {
-  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans", Meiryo, sans-serif;
+  font-family:
+    var(--font-noto-sans), var(--font-noto-sans-jp), "Helvetica Neue", Arial,
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   min-height: 100vh;
 }
 
 body {
   color: var(--color-text);
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.6;
   height: 100vh;
   height: 100dvh;
   display: flex;
@@ -44,7 +60,7 @@ body {
 
   *:focus-visible {
     outline-style: solid;
-    outline-color: var(--color-secondary);
+    outline-color: var(--color-focus);
     outline-width: 3px;
     outline-offset: 2px;
   }
@@ -91,13 +107,30 @@ img {
 
 .skipItem {
   a {
+    position: fixed;
+    z-index: 10;
+    top: 8px;
+    left: 8px;
+    padding: 8px 16px;
     font-weight: bold;
+    background: var(--color-white);
+    border-radius: 8px;
     &:not(:focus) {
-      outline: auto;
-      position: absolute;
       overflow: hidden;
+      width: 1px;
+      height: 1px;
+      padding: 0;
       clip: rect(1px, 1px, 1px, 1px);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -113,4 +146,60 @@ input {
 
 .textCenter {
   text-align: center;
+}
+
+/* ------------------------------------------------------------
+ * Minimal reading layout used below the hero and on sub pages
+ * ---------------------------------------------------------- */
+.reading {
+  p + p {
+    margin-top: 1em;
+  }
+}
+
+.pageSection + .pageSection {
+  @include mq-sp {
+    margin-top: 56px;
+  }
+  @include mq {
+    margin-top: 64px;
+  }
+}
+
+.sectionHeading {
+  color: var(--color-primary);
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  @include mq-sp {
+    font-size: 32px;
+  }
+  @include mq {
+    font-size: 40px;
+  }
+}
+
+.textLink {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  @include hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.textMuted {
+  color: var(--color-text-muted);
+}
+
+.subPage {
+  // mobile: clears the two-row header (logo row + wrapped navigation)
+  @include mq-sp {
+    padding-top: 40px;
+  }
+  @include mq {
+    padding-top: 64px;
+  }
 }

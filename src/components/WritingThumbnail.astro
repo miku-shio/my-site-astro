@@ -1,0 +1,47 @@
+---
+import type { ArticleCategory } from "../data/articles";
+import { Icon } from "astro-iconify";
+
+interface Props {
+  category: ArticleCategory;
+}
+
+// Shared, original thumbnails for each article category. They are purely
+// decorative (the card already has the title and category as text), so the
+// whole thumbnail is hidden from assistive technology.
+const { category } = Astro.props;
+
+// Font Awesome Free icons (CC BY 4.0, free for commercial use),
+// loaded via astro-iconify
+const icons: Record<ArticleCategory, string> = {
+  Engineering: "fa6-solid:code",
+  Accessibility: "fa6-solid:universal-access",
+  Personal: "fa6-regular:comments",
+};
+---
+
+<div class="thumbnail" aria-hidden="true">
+  <Icon name={icons[category]} />
+</div>
+
+<style lang="scss">
+  .thumbnail {
+    display: grid;
+    place-content: center;
+    aspect-ratio: 1200 / 630;
+    background: #e8eef5;
+    color: var(--color-primary);
+
+    :global(svg) {
+      display: block;
+      @include mq-sp {
+        width: 28px;
+        height: 28px;
+      }
+      @include mq {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+</style>

@@ -1,29 +1,56 @@
 ---
-import { GlobalNavi } from "./GlobalNavi/GlobalNavi";
-import logo from "../assets/images/logo.svg";
+import { Social } from "./Social/Social";
+
+const naviList = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Experience", href: "/experience" },
+  { name: "Writing", href: "/#writing" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<p class="skipItem"><a href="#main">skip to main</a></p>
+<p class="skipItem"><a href="#main">Skip to main content</a></p>
 <header class="header">
   <div class="header__inner">
-    <p class="header__logo">
-      <a href="/"><img src={logo.src} alt="" width={100} height={100} />miku</a>
-    </p>
-    <GlobalNavi client:load />
+    <nav class="navi" aria-label="Main">
+      <ul class="navi__list">
+        {
+          naviList.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="navi__link"
+                aria-current={item.href === currentPath ? "page" : undefined}
+              >
+                {item.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="header__social">
+      <Social />
+    </div>
   </div>
 </header>
 
 <style lang="scss">
   .header {
-    position: fixed;
-    z-index: 1;
     top: 0;
     left: 0;
     width: 100%;
+    z-index: 1;
+    // Mobile: the header sits over the top of the page and scrolls away,
+    // so the wrapped navigation never covers content.
     @include mq-sp {
+      position: absolute;
       height: var(--headerHeight-sp);
     }
     @include mq {
+      position: fixed;
       height: var(--headerHeight);
     }
 
@@ -43,6 +70,7 @@ import logo from "../assets/images/logo.svg";
 
   .header__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     height: 100%;
@@ -54,16 +82,46 @@ import logo from "../assets/images/logo.svg";
     }
   }
 
-  .header__logo {
-    a {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 20px;
+  // Social links are also in the footer; on narrow screens the header keeps
+  // only the page navigation so it fits on one row.
+  .header__social {
+    @include mq-sp {
+      display: none;
+    }
+  }
+
+  .navi__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    @include mq-sp {
+      margin-inline: -10px;
+    }
+  }
+
+  .navi__link {
+    position: relative;
+    display: block;
+    border-radius: 8px;
+    @include mq-sp {
+      padding: 8px 10px;
+      font-size: 15px;
+    }
+    @include mq {
+      padding: 8px 16px;
+      font-size: 16px;
     }
 
-    img {
-      width: 40px;
+    @include hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    &[aria-current="page"] {
+      color: var(--color-primary);
+      font-weight: bold;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
     }
   }
 </style>

@@ -1,13 +1,33 @@
+---
+import { Social } from "./Social/Social";
+
+const year = new Date().getFullYear();
+---
+
 <footer class="footer">
-  <small>&copy; Miku 2025</small>
+  <Social />
+  <small class="footer__copyright">&copy; Miku {year}</small>
 </footer>
 
 <style lang="scss">
   .footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    height: 80px;
-    padding: 0 40px;
+    gap: 8px 24px;
+    margin-top: var(--space-64);
+    border-top: 1px solid var(--color-gray-light);
+    @include mq-sp {
+      padding: 16px 16px 24px;
+    }
+    @include mq {
+      padding: 16px 40px;
+    }
+  }
+
+  .footer__copyright {
+    font-size: 14px;
+    color: var(--color-text-muted);
   }
 </style>

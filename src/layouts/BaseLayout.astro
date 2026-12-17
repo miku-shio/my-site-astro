@@ -1,5 +1,6 @@
 ---
 import "destyle.css";
+import { Font } from "astro:assets";
 import "../styles/global.scss";
 interface Props {
   pageTitle?: string;
@@ -8,12 +9,11 @@ interface Props {
 }
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Contact from "../components/Contact.astro";
 
 const {
   pageTitle,
   underlayer,
-  description = "This is Miku's website",
+  description = "Miku is a web developer based in Osaka, Japan, who cares about accessibility, thoughtful implementation, and making existing things better.",
 } = Astro.props;
 
 const siteTitle = "Miku Higashio";
@@ -23,16 +23,15 @@ const canonicalURL = new URL(
   "https://miku-site.vercel.app/",
 );
 const socialImageURL = new URL("/ogp.png", canonicalURL);
-const language = Astro.currentLocale;
-console.log(language);
+const language = Astro.currentLocale ?? "en";
 ---
 
 <!doctype html>
 <html lang={language}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -40,12 +39,12 @@ console.log(language);
     />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={siteTitle} />
-    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonicalURL} />
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="https://twitter.com/miku__daifuku" />
+    <meta name="twitter:site" content="@miku_starfall" />
     <link rel="icon" href="/favicon.ico" />
     <link
       rel="apple-touch-icon"
@@ -53,6 +52,8 @@ console.log(language);
       type="image/png"
       sizes="180x180"
     />
+    <Font cssVariable="--font-noto-sans" preload />
+    <Font cssVariable="--font-noto-sans-jp" />
     <meta name="generator" content={Astro.generator} />
     <title>
       {pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle}
@@ -63,7 +64,6 @@ console.log(language);
     <main id="main" class:list={[{ underlayer: underlayer }]}>
       <slot />
     </main>
-    <Contact />
     <Footer />
   </body>
 </html>
