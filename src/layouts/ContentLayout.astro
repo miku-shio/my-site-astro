@@ -4,7 +4,9 @@ interface Props {
 }
 
 const sizes = {
+  xs: "reading",
   s: "small",
+  l: "large",
   m: "medium",
 };
 
@@ -29,6 +31,20 @@ const { size = "m" } = Astro.props;
   .small {
     @include mq {
       max-width: var(--content-width-small);
+    }
+  }
+
+  .reading {
+    @include mq {
+      box-sizing: content-box;
+      max-width: var(--content-width-reading);
+    }
+  }
+
+  .large {
+    @include mq {
+      box-sizing: content-box;
+      max-width: var(--content-width-large);
     }
   }
 

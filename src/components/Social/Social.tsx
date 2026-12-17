@@ -1,24 +1,36 @@
 import styles from "./Social.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTwitter, faGithub } from "@fortawesome/free-brands-svg-icons";
+import {
+  faXTwitter,
+  faLinkedin,
+  faGithub,
+} from "@fortawesome/free-brands-svg-icons";
+
+const socialList = [
+  { name: "X", href: "https://x.com/miku_starfall", icon: faXTwitter },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/miku-higashio-b00463240/",
+    icon: faLinkedin,
+  },
+  { name: "GitHub", href: "https://github.com/miku-shio", icon: faGithub },
+];
 
 export const Social = () => {
   return (
-    <div className={styles.root}>
-      <a
-        href="https://www.twitter.com/miku__daifuku"
-        target="_blank"
-        aria-label="twitter"
-      >
-        <FontAwesomeIcon icon={faTwitter} />
-      </a>
-      <a
-        href="https://www.github.com/miku-shio"
-        target="_blank"
-        aria-label="Github"
-      >
-        <FontAwesomeIcon icon={faGithub} />
-      </a>
-    </div>
+    <ul className={styles.root}>
+      {socialList.map((item) => (
+        <li key={item.name}>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${item.name} (opens in a new tab)`}
+          >
+            <FontAwesomeIcon icon={item.icon} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 };

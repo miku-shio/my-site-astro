@@ -1,102 +1,168 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Section from "../layouts/Section.astro";
 import ContentLayout from "../layouts/ContentLayout.astro";
 import { Heading } from "../components/Heading/Heading";
 import { Image } from "astro:assets";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faInstagram } from "@fortawesome/free-brands-svg-icons";
-import img01 from "../assets/images/about/img01.png";
-import img02 from "../assets/images/about/img02.png";
-import img03 from "../assets/images/about/img03.png";
+import lakeTekapoChurch from "../assets/images/about/lake-tekapo-church.jpg";
+import treviFountain from "../assets/images/about/trevi-fountain.jpg";
+import waterfall from "../assets/images/about/waterfall.jpg";
+import northernLights from "../assets/images/about/northern-lights.jpg";
+import snowyTown from "../assets/images/about/snowy-town.jpg";
+import edinburgh from "../assets/images/about/edinburgh.jpg";
 
 const pageTitle = "About me";
+
+const enjoy = [
+  "Travelling abroad",
+  "Going for walks",
+  "Reading",
+  "Eating good food",
+  "Language exchange",
+];
+
+const places = [
+  "South Korea",
+  "The Philippines",
+  "Taiwan",
+  "Guam",
+  "Italy",
+  "New Zealand",
+  "Australia",
+  "Canada",
+  "Ireland",
+  "Scotland",
+  "Norway",
+];
+
+// Add owner-supplied photos here; the grid adapts to the number of items.
+const travelPhotos = [
+  {
+    src: lakeTekapoChurch,
+    alt: "The Church of the Good Shepherd by Lake Tekapo at dusk",
+  },
+  {
+    src: treviFountain,
+    alt: "The Trevi Fountain in Rome, lit up in the evening",
+  },
+  {
+    src: waterfall,
+    alt: "A waterfall pouring into a turquoise pool surrounded by jungle",
+  },
+  {
+    src: northernLights,
+    alt: "Green northern lights in the night sky above bare trees and a wooden house",
+  },
+  {
+    src: snowyTown,
+    alt: "A snow-covered hillside town by the water at dusk, with mountains behind",
+  },
+  {
+    src: edinburgh,
+    alt: "Edinburgh at sunset seen from Calton Hill, with the Dugald Stewart Monument in the foreground",
+  },
+];
 ---
 
-<BaseLayout underlayer pageTitle={pageTitle}>
-  <Section>
-    <ContentLayout size="s">
+<BaseLayout
+  underlayer
+  pageTitle={pageTitle}
+  description="About Miku, a web developer based in Osaka, Japan: values, interests and travels."
+>
+  <div class="subPage">
+    <ContentLayout size="xs">
       <Heading as="h1">{pageTitle}</Heading>
-      <div class="contents">
-        <p>
-          I'm Front End Engineer. I'm introvert and basically warm-hearted
-          person. <br /> I want to be a loving person.
-        </p>
-        <dl class="aboutDl">
-          <dt>Like:</dt>
-          <dd>Traveling abroad / Stroll / Reading / Eating / Musical Movies</dd>
-          <dt>Countries visited so far</dt>
-          <dd>
-            South Korea / Philippines / Taiwan / Guam / Italy / New zealand /
-            Australia / Canada / Ireland
-          </dd>
-        </dl>
-        <div class="aboutImage">
-          <div>
-            <Image src={img01} alt="" class="cover" />
-          </div>
-          <div>
-            <Image src={img02} alt="" class="cover" />
-          </div>
-          <div>
-            <Image src={img03} alt="" class="cover" />
-          </div>
+      <div class="reading contents">
+        <div class="pageSection">
+          <p>
+            I'm a web developer based in Osaka, Japan, with around six years of
+            experience in web development.
+          </p>
+          <p>
+            I'm an introvert and a warm-hearted person. I aspire to be a kind
+            and caring person, and I value freedom and personal growth.
+          </p>
+          <p>
+            At work, I care about accessibility, usability, maintainability, and
+            thoughtful communication. I enjoy improving existing digital
+            experiences and exploring new possibilities.
+          </p>
+          <p>
+            I'm also interested in psychology and human behaviour, and I love
+            discovering different cultures and perspectives.
+          </p>
         </div>
+
+        <div class="pageSection aboutList">
+          <section aria-labelledby="enjoy-heading">
+            <h2 id="enjoy-heading" class="aboutList__heading">
+              Things I enjoy
+            </h2>
+            <p>{enjoy.join(" / ")}</p>
+          </section>
+          <section aria-labelledby="places-heading">
+            <h2 id="places-heading" class="aboutList__heading">
+              Places I've visited
+            </h2>
+            <p>{places.join(" / ")}</p>
+          </section>
+        </div>
+
+        <section class="pageSection" aria-labelledby="travels-heading">
+          <h2 id="travels-heading" class="sectionHeading">
+            A glimpse of my travels
+          </h2>
+          <ul class="aboutImage">
+            {
+              travelPhotos.map((photo) => (
+                <li>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[320, 640]}
+                    sizes="(min-width: 768px) 330px, 50vw"
+                    class="cover"
+                  />
+                </li>
+              ))
+            }
+          </ul>
+        </section>
       </div>
     </ContentLayout>
-  </Section>
-
-  <style lang="scss">
-    .link {
-      display: flex;
-      align-items: center;
-      width: fit-content;
-      text-decoration: underline;
-
-      &:hover {
-        text-decoration: none;
-      }
-    }
-    .icon {
-      margin-left: 8px;
-      width: 16px;
-      height: auto;
-      aspect-ratio: 1 /1;
-    }
-    .contents {
-      & > * {
-        &:not(:first-child) {
-          margin-top: 24px;
-        }
-      }
-    }
-
-    .aboutDl {
-      margin-top: 24px;
-      display: grid;
-      & > dt {
-        text-transform: capitalize;
-        &:nth-of-type(n + 2) {
-          margin-top: 16px;
-        }
-      }
-    }
-    .aboutImage {
-      margin-top: 40px;
-      gap: 24px;
-      display: grid;
-
-      @include mq {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      > div {
-        background: #000;
-        height: auto;
-        aspect-ratio: 1 / 1;
-        border-radius: 20px;
-        overflow: hidden;
-      }
-    }
-  </style>
+  </div>
 </BaseLayout>
+
+<style lang="scss">
+  .contents {
+    margin-top: 40px;
+  }
+
+  .aboutList {
+    display: grid;
+    gap: 32px;
+  }
+
+  // Same level as "A glimpse of my travels" (h2), shown smaller
+  .aboutList__heading {
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  .aboutImage {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+
+    > li {
+      background: #000;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      // same radius as the Writing cards on Home
+      border-radius: 12px;
+    }
+  }
+</style>

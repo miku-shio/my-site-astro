@@ -1,0 +1,247 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentLayout from "../layouts/ContentLayout.astro";
+import { Heading } from "../components/Heading/Heading";
+import ArrowLink from "../components/ArrowLink.astro";
+import { Icon } from "astro-iconify";
+import {
+  technicalSkills,
+  certification,
+  currentlyExploring,
+  career,
+} from "../data/experience";
+
+const pageTitle = "Experience";
+---
+
+<BaseLayout
+  underlayer
+  pageTitle={pageTitle}
+  description="Skills and career of Miku, a web developer based in Osaka, Japan, with around six years of experience in web development."
+>
+  <div class="subPage">
+    <ContentLayout size="l">
+      <Heading as="h1">{pageTitle}</Heading>
+      <div class="reading contents">
+        <p class="intro">
+          I'm a web developer with around six years of professional experience.
+        </p>
+
+        <section class="block" aria-labelledby="skills-heading">
+          <h2 id="skills-heading" class="sectionHeading">Skills</h2>
+          <div class="skills">
+            <div class="skills__group">
+              <h3 class="skills__heading">
+                <span class="skills__icon" aria-hidden="true"
+                  ><Icon name="fa6-solid:code" /></span
+                >Technical skills
+              </h3>
+              <dl class="techSkills">
+                {
+                  technicalSkills.map((category) => (
+                    <div class="techSkills__row">
+                      <dt class="textMuted">{category.label}</dt>
+                      <dd>{category.value}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+            </div>
+            <div class="skills__group">
+              <h3 class="skills__heading">
+                <span class="skills__icon" aria-hidden="true"
+                  ><Icon name="fa6-solid:award" /></span
+                >Certification
+              </h3>
+              <p>
+                {certification.name}
+                <span class="textMuted">
+                  {" / "}<span lang="ja">{certification.nameJa}</span>
+                </span>
+              </p>
+            </div>
+            <div class="skills__group">
+              <h3 class="skills__heading">
+                <span class="skills__icon" aria-hidden="true"
+                  ><Icon name="fa6-regular:compass" /></span
+                >Currently exploring
+              </h3>
+              <p>{currentlyExploring.join(", ")}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="career-heading">
+          <h2 id="career-heading" class="sectionHeading">Career</h2>
+          <ol class="career">
+            {
+              career.map((entry) => (
+                <li class="career__entry">
+                  <p class="career__period textMuted">
+                    <time datetime={entry.start}>
+                      {entry.period.split(" – ")[0]}
+                    </time>
+                    {" – "}
+                    {entry.end ? (
+                      <time datetime={entry.end}>
+                        {entry.period.split(" – ")[1]}
+                      </time>
+                    ) : (
+                      "Present"
+                    )}
+                  </p>
+                  <div>
+                    <h3 class="career__title">{entry.title}</h3>
+                    {entry.team && (
+                      <p class="career__team textMuted">{entry.team}</p>
+                    )}
+                    <div class="career__text">
+                      {entry.paragraphs.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+                    </div>
+                    {entry.link && (
+                      <p class="career__link">
+                        <ArrowLink href={entry.link.href} external>
+                          {entry.link.label}
+                        </ArrowLink>
+                      </p>
+                    )}
+                    <ul class="tags" aria-label="Technologies">
+                      {entry.technologies.map((tech) => (
+                        <li class="tags__item">{tech}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+      </div>
+    </ContentLayout>
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  .contents {
+    margin-top: 40px;
+  }
+
+  .intro {
+    max-width: 680px;
+    font-size: 18px;
+  }
+
+  .block {
+    margin-top: clamp(72px, 9vw, 112px);
+  }
+
+  /* Skills -------------------------------------------------------- */
+  .skills {
+    display: grid;
+    gap: 32px;
+  }
+
+  .skills__heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  // Decorative Font Awesome Free icons (CC BY 4.0)
+  .skills__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .techSkills {
+    display: grid;
+    @include mq-sp {
+      gap: 12px;
+    }
+    @include mq {
+      gap: 4px;
+    }
+  }
+
+  .techSkills__row {
+    @include mq {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+    }
+  }
+
+  /* Career -------------------------------------------------------- */
+  .career {
+    display: grid;
+    gap: clamp(56px, 7vw, 80px);
+  }
+
+  .career__entry {
+    @include mq {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 48px;
+    }
+  }
+
+  .career__period {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    @include mq {
+      padding-top: 6px;
+    }
+  }
+
+  .career__title {
+    font-weight: bold;
+    line-height: 1.4;
+    @include mq-sp {
+      margin-top: 4px;
+      font-size: 20px;
+    }
+    @include mq {
+      font-size: 24px;
+    }
+  }
+
+  .career__team {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .career__text {
+    margin-top: 16px;
+    max-width: 720px;
+  }
+
+  .career__link {
+    margin-top: 16px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .tags__item {
+    padding: 2px 10px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+</style>

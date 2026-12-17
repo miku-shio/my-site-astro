@@ -1,12 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContentLayout from "../layouts/ContentLayout.astro";
-import { Heading } from "../components/Heading/Heading";
 import MainVisual from "../components/MainVisual.astro";
-import Section from "../layouts/Section.astro";
-import Box from "../components/Box.astro";
 import { Image } from "astro:assets";
 import landscape from "../assets/images/landscape.jpg";
+import { sortedArticles } from "../data/articles";
+import WritingThumbnail from "../components/WritingThumbnail.astro";
+import ArrowLink from "../components/ArrowLink.astro";
+
+const articles = sortedArticles();
+const categorySlug = {
+  Engineering: "engineering",
+  Accessibility: "accessibility",
+  Personal: "personal",
+} as const;
+// "2025-12-17" -> "2025.12.17"
+const toDisplayDate = (date: string) => date.replaceAll("-", ".");
 ---
 
 <BaseLayout>
@@ -14,29 +23,134 @@ import landscape from "../assets/images/landscape.jpg";
   <div class="sceneImage">
     <Image src={landscape} alt="Lake Tekapo" class="cover" />
   </div>
-  <Section class="bgGray" id="skill">
-    <ContentLayout size="s">
-      <Heading center>Skill</Heading>
-      <div class="contents">
-        <div class="skill__list">
-          <Box>HTML</Box>
-          <Box>CSS</Box>
-          <Box>SCSS</Box>
-          <Box>JavaScript</Box>
-          <Box>TypeScript</Box>
-          <Box>React</Box>
-          <Box>Next.js</Box>
-          <Box>Astro</Box>
-        </div>
+  <div class="homeContents">
+    <ContentLayout size="l">
+      <div class="reading">
+        <section
+          class="pageSection homeSection"
+          aria-labelledby="about-heading"
+        >
+          <h2 id="about-heading" class="sectionHeading homeSection__heading">
+            About me
+          </h2>
+          <div class="homeSection__body">
+            <p>
+              I'm a web developer based in Osaka, Japan. I care about
+              accessibility, thoughtful implementation, and making existing
+              things better.
+            </p>
+            <p>
+              Outside of work, I enjoy travelling, learning about human
+              behaviour, and discovering new perspectives.
+            </p>
+            <div class="sectionLink">
+              <ArrowLink href="/about">More about me</ArrowLink>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="pageSection homeSection"
+          aria-labelledby="experience-heading"
+        >
+          <h2
+            id="experience-heading"
+            class="sectionHeading homeSection__heading"
+          >
+            Experience
+          </h2>
+          <div class="homeSection__body">
+            <p>
+              With around six years of experience in web development, I've
+              worked on website development, accessibility improvements, product
+              UI implementation, and AI-assisted development workflows.
+            </p>
+            <div class="sectionLink">
+              <ArrowLink href="/experience">View my experience</ArrowLink>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="pageSection"
+          id="writing"
+          aria-labelledby="writing-heading"
+        >
+          <h2 id="writing-heading" class="sectionHeading writing__heading">
+            Writing
+          </h2>
+          <div>
+            <ul class="writing">
+              {
+                articles.map((article) => (
+                  <li class="writing__card">
+                    <a
+                      href={article.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="writing__link"
+                    >
+                      {article.image ? (
+                        <Image
+                          src={article.image}
+                          alt=""
+                          widths={[360, 720]}
+                          sizes="(min-width: 768px) 300px, 50vw"
+                          class="writing__image"
+                        />
+                      ) : (
+                        <WritingThumbnail category={article.category} />
+                      )}
+                      <span class="writing__body">
+                        <span
+                          class="writing__category"
+                          data-category={categorySlug[article.category]}
+                        >
+                          {article.category}
+                          <span class="screenReaderText">: </span>
+                        </span>
+                        <span class="writing__title" lang="ja">
+                          {article.title}
+                        </span>
+                        <span class="writing__meta textMuted">
+                          <time datetime={article.date}>
+                            {toDisplayDate(article.date)}
+                          </time>
+                          <span class="screenReaderText">
+                            {" "}
+                            (opens in a new tab)
+                          </span>
+                          <svg
+                            class="writing__external"
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            width="14"
+                            height="14"
+                          >
+                            <path
+                              d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
       </div>
     </ContentLayout>
-  </Section>
+  </div>
 </BaseLayout>
 
 <style lang="scss">
-  .contents {
-    margin-top: 40px;
-  }
   .sceneImage {
     overflow: hidden;
     margin-inline: auto;
@@ -46,17 +160,149 @@ import landscape from "../assets/images/landscape.jpg";
     }
   }
 
-  .skill__list {
-    display: grid;
+  // Generous space between the photo and between sections; tighter space
+  // inside sections. clamp() scales the gaps down on smaller screens.
+  .homeContents {
+    margin-top: clamp(72px, 10vw, 120px);
 
-    @include mq-sp {
-      gap: 16px;
-      grid-template-columns: repeat(2, 1fr);
+    .pageSection + .pageSection {
+      margin-top: clamp(80px, 10vw, 120px);
     }
+  }
 
+  // PC: heading in the left column, content on the right, top-aligned.
+  // Writing stays single-column so the cards can use the full width.
+  .homeSection {
     @include mq {
-      gap: 24px;
-      grid-template-columns: repeat(4, 1fr);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      align-items: start;
+      gap: clamp(48px, 8vw, 112px);
+    }
+  }
+
+  .homeSection__heading {
+    @include mq {
+      margin-bottom: 0;
+    }
+  }
+
+  .sectionLink {
+    margin-top: 24px;
+  }
+
+  .writing__heading {
+    @include mq-sp {
+      margin-bottom: 24px;
+    }
+    @include mq {
+      margin-bottom: 40px;
+    }
+  }
+
+  .writing {
+    display: grid;
+    @include mq-sp {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 12px;
+    }
+    @include mq {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 28px;
+    }
+  }
+
+  .writing__link {
+    // the extra 1px ring makes the hover border 2px without shifting layout
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 12px;
+    background: var(--color-white);
+
+    @include hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 1px var(--color-primary);
+
+      .writing__title {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    }
+  }
+
+  .writing__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  .writing__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    @include mq-sp {
+      padding: 12px;
+    }
+    @include mq {
+      padding: 16px;
+    }
+  }
+
+  .writing__category {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #eaf0f8;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.6;
+
+    &[data-category="accessibility"] {
+      background: #eeecf8;
+    }
+    &[data-category="personal"] {
+      background: #eaf1ea;
+    }
+    @include mq-sp {
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+    }
+  }
+
+  .writing__title {
+    transition: color 0.3s;
+    font-weight: bold;
+    @include mq-sp {
+      font-size: 14px;
+    }
+    @include mq {
+      font-size: 16px;
+    }
+    line-height: 1.6;
+  }
+
+  .writing__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    margin-top: auto;
+    @include mq-sp {
+      font-size: 12px;
+    }
+    @include mq {
+      font-size: 14px;
     }
   }
 </style>
@@ -66,39 +312,23 @@ import landscape from "../assets/images/landscape.jpg";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.fromTo(
-    ".sceneImage",
-    { scale: 0.8 },
-    {
-      scrollTrigger: {
-        trigger: ".sceneImage",
-        toggleActions: "play none none reverse",
-        start: "-50 center",
-        end: "bottom center",
-        scrub: true,
+  // The existing scroll-linked photo effect, unchanged. It only runs when the
+  // user has not asked for reduced motion; otherwise the photo stays static.
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.fromTo(
+      ".sceneImage",
+      { scale: 0.8 },
+      {
+        scrollTrigger: {
+          trigger: ".sceneImage",
+          toggleActions: "play none none reverse",
+          start: "-50 center",
+          end: "bottom center",
+          scrub: true,
+        },
+        scale: 1,
+        borderRadius: 0,
       },
-      scale: 1,
-      borderRadius: 0,
-    },
-  );
-
-  gsap.fromTo(
-    ".box",
-    {
-      rotate: 10,
-      yPercent: 10,
-      opacity: 0,
-    },
-    {
-      scrollTrigger: {
-        trigger: ".skill__list",
-        start: "top center",
-      },
-      ease: "expo.out",
-      stagger: 0.1,
-      rotate: 0,
-      opacity: 1,
-      yPercent: 0,
-    },
-  );
+    );
+  });
 </script>
